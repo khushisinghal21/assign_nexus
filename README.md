@@ -4,7 +4,7 @@ A full-stack TypeScript application that helps founders understand their competi
 
 ## Live Application
 
-> Deploy to Vercel and add your URL here after deployment.
+[https://assignment-nine-liard.vercel.app](https://assignment-nine-liard.vercel.app)
 
 ## Features
 
