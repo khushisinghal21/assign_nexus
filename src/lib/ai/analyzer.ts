@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { v4 as uuidv4 } from "uuid";
 import type { AnalysisResult } from "../types";
 import type { AnalyzeInput } from "../validation";
@@ -72,37 +72,32 @@ Requirements:
 6. Distinguish between verified facts, AI inferences, and assumptions
 7. Include source references where possible (company websites, public data)
 
-${ANALYSIS_SCHEMA}`;
+${ANALYSIS_SCHEMA}
+
+Return ONLY valid JSON. No markdown fences, no extra text.`;
 }
 
 export async function runAnalysis(input: AnalyzeInput): Promise<AnalysisResult> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GOOGLE_GEMINI_API_KEY;
 
   if (!apiKey) {
-    console.info("[Nexus] No OPENAI_API_KEY set — using demo analysis mode");
+    console.info("[Nexus] No GOOGLE_GEMINI_API_KEY set — using demo analysis mode");
     const demo = generateDemoAnalysis(input);
     return personalizeDemo(demo, input);
   }
 
   try {
-    const client = new OpenAI({ apiKey });
-
-    const response = await client.chat.completions.create({
-      model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are an expert competitive intelligence and market research analyst. Always respond with valid JSON only, no markdown fences.",
-        },
-        { role: "user", content: buildPrompt(input) },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.7,
-      max_tokens: 8000,
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const modelName = process.env.GEMINI_MODEL ?? "gemini-2.0-flash";
+    const model = genAI.getGenerativeModel({ 
+      model: modelName,
+      generationConfig: { responseMimeType: "application/json" }
     });
 
-    const content = response.choices[0]?.message?.content;
+    const result = await model.generateContent(buildPrompt(input));
+    const response = await result.response;
+    const content = response.text();
+    
     if (!content) throw new Error("Empty response from AI");
 
     const parsed = JSON.parse(content) as Omit<AnalysisResult, "id" | "createdAt" | "input">;
