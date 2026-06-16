@@ -35,8 +35,8 @@ export function CompetitorCards({ competitors }: CompetitorCardsProps) {
                   </h3>
                   <ThreatBadge level={competitor.threatLevel} />
                   <ConfidenceBadge
-                    score={competitor.confidence.score}
-                    insightType={competitor.confidence.insightType}
+                    score={competitor.confidence?.score ?? 70}
+                    insightType={competitor.confidence?.insightType}
                   />
                 </div>
                 <p className="mt-1 text-sm text-zinc-400">
@@ -146,8 +146,8 @@ export function CompetitorCards({ competitors }: CompetitorCardsProps) {
               </div>
 
               <InsightPanel
-                evidence={competitor.confidence.evidence}
-                sources={competitor.confidence.sources}
+                evidence={competitor.confidence?.evidence ?? ""}
+                sources={competitor.confidence?.sources}
               />
             </div>
           )}

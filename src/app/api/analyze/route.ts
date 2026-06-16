@@ -36,10 +36,13 @@ export async function POST(request: NextRequest): Promise<NextResponse<AnalyzeRe
     }
 
     const input = sanitizeInput(parsed.data);
+    const hasApiKey = !!process.env.GROQ_API_KEY;
 
-    const cached = getCachedAnalysis(input);
-    if (cached) {
-      return NextResponse.json({ success: true, data: cached, cached: true });
+    if (hasApiKey) {
+      const cached = getCachedAnalysis(input);
+      if (cached) {
+        return NextResponse.json({ success: true, data: cached, cached: true });
+      }
     }
 
     const existing = getInFlight(input);
@@ -52,8 +55,10 @@ export async function POST(request: NextRequest): Promise<NextResponse<AnalyzeRe
     setInFlight(input, promise);
 
     const data = await promise;
-    setCachedAnalysis(input, data);
-    storeAnalysisById(data);
+    if (hasApiKey) {
+      setCachedAnalysis(input, data);
+      storeAnalysisById(data);
+    }
 
     return NextResponse.json({ success: true, data });
   } catch (error) {

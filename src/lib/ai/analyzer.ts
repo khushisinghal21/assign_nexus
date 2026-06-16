@@ -1,8 +1,9 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import Groq from "groq-sdk";
 import { v4 as uuidv4 } from "uuid";
 import type { AnalysisResult } from "../types";
 import type { AnalyzeInput } from "../validation";
 import { generateDemoAnalysis } from "./demo-data";
+import { normalizeAnalysisResult } from "./normalize";
 
 const ANALYSIS_SCHEMA = `Return a JSON object with this exact structure:
 {
@@ -78,43 +79,56 @@ Return ONLY valid JSON. No markdown fences, no extra text.`;
 }
 
 export async function runAnalysis(input: AnalyzeInput): Promise<AnalysisResult> {
-  const apiKey = process.env.GOOGLE_GEMINI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
 
   if (!apiKey) {
-    console.info("[Nexus] No GOOGLE_GEMINI_API_KEY set — using demo analysis mode");
+    console.info("[Nexus] No GROQ_API_KEY set — using demo analysis mode");
     const demo = generateDemoAnalysis(input);
     return personalizeDemo(demo, input);
   }
 
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const modelName = process.env.GEMINI_MODEL ?? "gemini-2.0-flash";
-    const model = genAI.getGenerativeModel({ 
-      model: modelName,
-      generationConfig: { responseMimeType: "application/json" }
+    const groq = new Groq({ apiKey });
+    const model = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
+
+    const completion = await groq.chat.completions.create({
+      model,
+      messages: [
+        {
+          role: "system",
+          content:
+            "You are an expert competitive intelligence and market research analyst. Always respond with valid JSON only, no markdown fences.",
+        },
+        { role: "user", content: buildPrompt(input) },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.7,
+      max_tokens: 8000,
     });
 
-    const result = await model.generateContent(buildPrompt(input));
-    const response = await result.response;
-    const content = response.text();
-    
+    const content = completion.choices[0]?.message?.content;
     if (!content) throw new Error("Empty response from AI");
 
     const parsed = JSON.parse(content) as Omit<AnalysisResult, "id" | "createdAt" | "input">;
 
-    return {
-      ...parsed,
-      id: uuidv4(),
-      createdAt: new Date().toISOString(),
-      input: {
-        description: input.description,
-        websiteUrl: input.websiteUrl,
-        companyName: input.companyName,
-        concept: input.concept,
-      },
+    const inputPayload = {
+      description: input.description,
+      websiteUrl: input.websiteUrl,
+      companyName: input.companyName,
+      concept: input.concept,
     };
+
+    return normalizeAnalysisResult(
+      {
+        ...parsed,
+        id: uuidv4(),
+        createdAt: new Date().toISOString(),
+        input: inputPayload,
+      },
+      inputPayload
+    );
   } catch (error) {
-    console.error("[Nexus] AI analysis failed, falling back to demo:", error);
+    console.error("[Nexus] Groq analysis failed, falling back to demo:", error);
     const demo = generateDemoAnalysis(input);
     return personalizeDemo(demo, input);
   }

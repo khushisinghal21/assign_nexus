@@ -96,7 +96,7 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                     >
                       {lead.conversionScore}
                     </span>
-                    <ConfidenceBadge score={lead.confidence.score} size="sm" />
+                    <ConfidenceBadge score={lead.confidence?.score ?? 70} size="sm" />
                   </div>
                 </td>
                 <td className="px-4 py-3">

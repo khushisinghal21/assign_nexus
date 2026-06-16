@@ -80,7 +80,7 @@ export function FounderDashboard({ data }: FounderDashboardProps) {
         />
         <StatCard
           label="Feature Gaps"
-          value={data.comparisonAnalysis.missingFeatures.length}
+          value={data.comparisonAnalysis?.missingFeatures?.length ?? 0}
           sub="Priority improvements"
         />
         <StatCard
@@ -111,8 +111,8 @@ export function FounderDashboard({ data }: FounderDashboardProps) {
                     description={item.description}
                     reasoning={item.reasoning}
                     priority={item.priority}
-                    confidence={item.confidence.score}
-                    insightType={item.confidence.insightType}
+                    confidence={item.confidence?.score ?? 70}
+                    insightType={item.confidence?.insightType}
                   />
                 ))}
               </div>
@@ -143,7 +143,7 @@ export function FounderDashboard({ data }: FounderDashboardProps) {
                   <p className="mt-1 text-sm text-zinc-400">{action.description}</p>
                   <p className="mt-1 text-xs text-zinc-500">{action.reasoning}</p>
                 </div>
-                <ConfidenceBadge score={action.confidence.score} />
+                <ConfidenceBadge score={action.confidence?.score ?? 70} />
               </div>
             ))}
           </div>
