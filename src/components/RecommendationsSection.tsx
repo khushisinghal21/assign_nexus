@@ -25,8 +25,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -41,8 +41,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -57,8 +57,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -81,8 +81,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -97,8 +97,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -121,8 +121,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -137,8 +137,8 @@ export function RecommendationsSection({ data }: RecommendationsSectionProps) {
                   description={r.description}
                   reasoning={r.reasoning}
                   priority={r.priority}
-                  confidence={r.confidence.score}
-                  insightType={r.confidence.insightType}
+                  confidence={r.confidence?.score ?? 70}
+                  insightType={r.confidence?.insightType}
                 />
               ))}
             </div>
@@ -226,8 +226,8 @@ export function ComparisonSection({ data }: ComparisonSectionProps) {
         </div>
 
         <InsightPanel
-          evidence={ca.confidence.evidence}
-          sources={ca.confidence.sources}
+          evidence={ca.confidence?.evidence ?? "Based on competitive analysis"}
+          sources={ca.confidence?.sources}
         />
       </div>
     </Card>

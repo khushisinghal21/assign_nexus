@@ -15,6 +15,10 @@ function makeConfidence(
   return { score, evidence, sources, insightType };
 }
 
+function getRandom<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 export function generateDemoAnalysis(input: AnalyzeInput): AnalysisResult {
   const productName =
     input.companyName ||
@@ -29,9 +33,17 @@ export function generateDemoAnalysis(input: AnalyzeInput): AnalysisResult {
   const competitors = [
     {
       id: "c1",
-      name: isFood ? "EliteKitchen Pro" : "Competitor Alpha",
+      name: isFood 
+        ? getRandom(["EliteKitchen Pro", "GourmetGear", "MasterBake Systems", "ChefChoice AI"]) 
+        : getRandom(["Competitor Alpha", "MarketLead Inc", "EnterpriseFlow", "GlobalNexus"]),
       website: isFood ? "https://elitekitchen.example.com" : "https://competitor-alpha.example.com",
-      description: isFood ? `Premium appliance group dominating the ${productName} market` : `Leading platform in the ${productName} space with enterprise focus`,
+      description: isFood 
+        ? getRandom([
+            `Premium appliance group leading the ${productName} market`,
+            `The innovative standard for modern ${productName} solutions`,
+            `An upscale boutique manufacturer of ${productName} hardware`
+          ])
+        : `Leading platform in the ${productName} space with enterprise focus`,
       offerings: isFood ? ["Premium Model", "Smart Accessories", "Mobile App", "Subscription Service"] : ["Core platform", "Analytics dashboard", "API access", "Mobile app"],
       keyFeatures: isFood ? ["Precision Temperature", "Mobile Control", "Predictive Cooking", "Self-Cleaning"] : ["Real-time analytics", "Team collaboration", "Custom integrations", "SSO"],
       pricing: {
@@ -56,7 +68,9 @@ export function generateDemoAnalysis(input: AnalyzeInput): AnalysisResult {
     },
     {
       id: "c2",
-      name: isFood ? "BudgetBake" : "Competitor Beta",
+      name: isFood 
+        ? getRandom(["BudgetBake", "ValueKitchen", "EcoCook", "SimpliCook"]) 
+        : getRandom(["Competitor Beta", "StartupStream", "GrowthPod", "AgileSync"]),
       website: isFood ? "https://budgetbake.example.com" : "https://competitor-beta.example.com",
       description: isFood ? "Fast-growing challenger focusing on affordability and ease of use" : "Fast-growing startup targeting SMBs with simplified UX",
       offerings: isFood ? ["Standard Model", "Essential Kit"] : ["Web app", "Chrome extension", "Slack integration"],
@@ -82,7 +96,9 @@ export function generateDemoAnalysis(input: AnalyzeInput): AnalysisResult {
     },
     {
       id: "c3",
-      name: isFood ? "Aura Intelligence" : "Competitor Gamma",
+      name: isFood 
+        ? getRandom(["Aura Intelligence", "VisionCook", "SmartSizzle", "SensorChef"]) 
+        : getRandom(["Competitor Gamma", "AI-Core", "NexGen Intel", "NeuralPath"]),
       website: isFood ? "https://aura-intel.example.com" : "https://competitor-gamma.example.com",
       description: isFood ? "Tech-first appliance company with advanced AI sensor suites" : "AI-first platform with advanced automation capabilities",
       offerings: isFood ? ["Smart Unit", "AI Upgrade Module", "Data Insights"] : ["AI engine", "Workflow automation", "Data pipeline"],

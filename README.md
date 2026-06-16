@@ -81,7 +81,7 @@ A full-stack TypeScript application that helps founders understand their competi
 |-------|-----------|
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | Backend | Next.js API Routes (TypeScript) |
-| AI | Google Gemini (gemini-2.0-flash) |
+| AI | Groq (llama-3.3-70b-versatile) |
 | Charts | Recharts |
 | Validation | Zod |
 | Export | jsPDF, jsPDF-AutoTable |
@@ -136,7 +136,7 @@ src/
 ### Prerequisites
 - Node.js 18+
 - npm
-- Google Gemini API key (optional — demo mode works without it)
+- Groq API key (optional — demo mode works without it)
 
 ### Local Development
 
@@ -150,7 +150,7 @@ npm install
 
 # Copy environment variables (optional)
 cp .env.example .env.local
-# Add your GOOGLE_GEMINI_API_KEY to .env.local for live AI analysis
+# Add your GROQ_API_KEY to .env.local for live AI analysis
 
 # Start development server
 npm run dev
@@ -162,8 +162,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `GOOGLE_GEMINI_API_KEY` | No | Gemini API key for live AI analysis |
-| `GEMINI_MODEL` | No | Model to use (default: `gemini-2.0-flash`) |
+| `GROQ_API_KEY` | No | Groq API key for live AI analysis |
+| `GROQ_MODEL` | No | Model to use (default: `llama-3.3-70b-versatile`) |
 
 ### Deploy to Vercel
 
@@ -175,7 +175,7 @@ npm i -g vercel
 vercel
 
 # Set environment variable in Vercel dashboard
-# GOOGLE_GEMINI_API_KEY=your-gemini-key-here
+# GROQ_API_KEY=gsk-your-key-here
 ```
 
 Or connect your GitHub repository to Vercel for automatic deployments.
@@ -184,9 +184,9 @@ Or connect your GitHub repository to Vercel for automatic deployments.
 
 ## Assumptions
 
-1. **AI-Powered Analysis**: Competitor and lead data is generated via Google Gemini based on its training data. Without live web scraping APIs, some data (especially contact emails and LinkedIn profiles) are AI-inferred and marked accordingly with confidence scores.
+1. **AI-Powered Analysis**: Competitor and lead data is generated via Groq LLM based on its training data. Without live web scraping APIs, some data (especially contact emails and LinkedIn profiles) are AI-inferred and marked accordingly with confidence scores.
 
-2. **Demo Mode**: When no `GOOGLE_GEMINI_API_KEY` is set, the app uses realistic demo data personalized to the user's input. This ensures the app is fully functional for evaluation without requiring API credentials.
+2. **Demo Mode**: When no `GROQ_API_KEY` is set, the app uses realistic demo data personalized to the user's input. This ensures the app is fully functional for evaluation without requiring API credentials.
 
 3. **In-Memory Cache**: Analysis results are cached in server memory (30-minute TTL). In a production environment, this would be replaced with Redis or a database for persistence across serverless function invocations.
 
